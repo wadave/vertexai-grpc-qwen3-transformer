@@ -1,0 +1,75 @@
+// Protocol Buffer definition for Vertex AI StreamDirectRawPredict
+// Compatible with google.cloud.aiplatform.v1.PredictionService
+//
+// This proto defines the minimal set of messages needed for StreamDirectRawPredict
+// without requiring the full googleapis dependency tree.
+
+syntax = "proto3";
+
+package google.cloud.aiplatform.v1;
+
+option java_package = "com.google.cloud.aiplatform.v1";
+option java_multiple_files = true;
+option java_outer_classname = "PredictionServiceProto";
+option go_package = "cloud.google.com/go/aiplatform/apiv1/aiplatformpb;aiplatformpb";
+option csharp_namespace = "Google.Cloud.AIPlatform.V1";
+option php_namespace = "Google\\Cloud\\AIPlatform\\V1";
+option ruby_package = "Google::Cloud::AIPlatform::V1";
+
+// The PredictionService provides streaming inference capabilities
+// for custom containers deployed on Vertex AI.
+service PredictionService {
+  // Perform a streaming online prediction request to a gRPC model server
+  // for custom containers. This is a bi-directional streaming RPC that
+  // allows the client and server to send a sequence of messages to each other.
+  //
+  // NOTE: This RPC uses the official google.cloud.aiplatform.v1 message format.
+  rpc StreamDirectRawPredict(stream StreamDirectRawPredictRequest)
+      returns (stream StreamDirectRawPredictResponse);
+
+  // Alternative streaming RPC using simple raw bytes messages.
+  // Use this when Vertex AI forwards only the raw input bytes.
+  // method_name for client: /google.cloud.aiplatform.v1.PredictionService/StreamPredict
+  rpc StreamPredict(stream RawPredictRequest)
+      returns (stream RawPredictResponse);
+}
+
+// Request message for StreamDirectRawPredict (official format).
+message StreamDirectRawPredictRequest {
+  // Required. The name of the Endpoint requested to serve the prediction.
+  // Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`
+  string endpoint = 1;
+
+  // Fully qualified name of the API method being invoked to perform
+  // predictions.
+  //
+  // Format:
+  // `/namespace.Service/Method/`
+  // Example:
+  // `/google.cloud.aiplatform.container.v1.PredictionService/StreamPredict`
+  string method_name = 2;
+
+  // The prediction input. This is the raw bytes payload that the container
+  // must parse according to its internal protocol (e.g., JSON-over-bytes).
+  bytes input = 3;
+}
+
+// Response message for StreamDirectRawPredict.
+message StreamDirectRawPredictResponse {
+  // The prediction output. Contains the generated content as raw bytes.
+  // For text generation, this typically contains UTF-8 encoded token(s).
+  bytes output = 1;
+}
+
+// Simple raw bytes request message.
+// Use this for StreamPredict when Vertex AI forwards only raw input bytes.
+message RawPredictRequest {
+  // The prediction input as raw bytes (JSON-encoded payload).
+  bytes input = 1;
+}
+
+// Simple raw bytes response message.
+message RawPredictResponse {
+  // The prediction output as raw bytes (UTF-8 encoded token).
+  bytes output = 1;
+}
