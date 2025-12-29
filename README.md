@@ -211,7 +211,7 @@ sequenceDiagram
 
 ```bash
 # Clone and enter directory
-cd vertexai-grpc-qw-omni
+cd vertexai-grpc-qwen3-transformer
 
 # Install base dependencies
 uv sync
@@ -862,7 +862,7 @@ Each `StreamDirectRawPredictResponse.output` contains a JSON string:
 ### Project Structure
 
 ```
-vertexai-grpc-qw-omni/
+vertexai-grpc-qwen3-transformer/
 ├── src/
 │   ├── config.py                   # Centralized configuration (env vars)
 │   ├── proto/                      # Shared protobuf definitions
